@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Game Studio Camp IA · Entrenamiento de tutores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app"></div>
+<!-- 1) Texts: content/<lang>.js (?lang=xx, default Spanish). -->
+<script>
+  (function(){
+    var m = location.search.match(/[?&]lang=([a-z-]+)/i);
+    document.write('<script src="content/' + (m ? m[1].toLowerCase() : 'es') + '.js"><\/script>');
+  })();
+</script>
+<script>if (!window.EM2) document.write('<script src="content/es.js"><\/script>');</script>
+<!-- 2) The engine (no texts inside): safe storage, LMS bridge, dev mode only with ?dev=<reviewer key> -->
+<script src="assets/engine.js"></script>
+<!-- 3) Time per module (LMS fields time_* + TD time sheet), same file as the EM course trainings.
+     It counts nothing for the reviewer (?dev=<key>): see window.KL_DEV_ALLOWED in assets/engine.js. -->
+<script src="assets/td-time.js"></script>
+</body>
+</html>
